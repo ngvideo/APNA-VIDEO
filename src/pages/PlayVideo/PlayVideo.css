@@ -1,0 +1,450 @@
+
+/* =================================
+   MAIN WATCH PAGE
+================================= */
+
+.apv-watch-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 28px;
+  background: #ffffff;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+/* =================================
+   TOP HEADER
+================================= */
+
+.apv-watch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.apv-watch-back {
+  padding: 9px 16px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.apv-watch-back:hover {
+  background: #f2f2f2;
+  border-color: #bbbbbb;
+}
+
+.apv-watch-logo {
+  color: #111111;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.apv-watch-logo span {
+  color: #ff3434;
+}
+
+/* =================================
+   MAIN TWO COLUMN LAYOUT
+================================= */
+
+.apv-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 25px;
+  align-items: start;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.apv-watch-main {
+  min-width: 0;
+}
+
+/* =================================
+   VIDEO PLAYER
+================================= */
+
+.apv-watch-player {
+  width: 100%;
+  overflow: hidden;
+  background: #f1f1f1;
+  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+}
+
+.apv-watch-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =================================
+   VIDEO INFORMATION
+================================= */
+
+.apv-watch-info {
+  padding-top: 20px;
+}
+
+.apv-watch-title {
+  margin: 0 0 12px;
+  color: #111111;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.apv-watch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #777777;
+  font-size: 13px;
+}
+
+/* =================================
+   CHANNEL DETAILS
+================================= */
+
+.apv-watch-channel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 22px;
+  padding: 17px 0;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.apv-watch-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ff3434;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.apv-watch-channel-info {
+  flex: 1;
+}
+
+.apv-watch-channel-info h3 {
+  margin: 0 0 5px;
+  color: #111111;
+  font-size: 15px;
+}
+
+.apv-watch-channel-info p {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+.apv-watch-subscribe {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ff3434;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.apv-watch-subscribe:hover {
+  background: #d91f1f;
+  transform: translateY(-2px);
+}
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.apv-watch-description {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
+
+.apv-watch-description h3 {
+  margin: 0 0 10px;
+  color: #111111;
+  font-size: 15px;
+}
+
+.apv-watch-description p {
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =================================
+   RECOMMENDED VIDEOS
+================================= */
+
+.apv-watch-recommendations {
+  min-width: 0;
+}
+
+.apv-recommend-title {
+  margin: 0 0 17px;
+  color: #111111;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.apv-recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.apv-recommend-card {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.apv-recommend-card:hover {
+  background: #f7f7f7;
+  border-color: #eeeeee;
+}
+
+.apv-recommend-thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eeeeee;
+}
+
+.apv-recommend-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.apv-recommend-card:hover
+.apv-recommend-thumbnail img {
+  transform: scale(1.06);
+}
+
+.apv-recommend-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.apv-recommend-info {
+  min-width: 0;
+}
+
+.apv-recommend-info h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 2px 0 8px;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.apv-recommend-info p,
+.apv-recommend-info span {
+  display: block;
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #777777;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =================================
+   NOT FOUND PAGE
+================================= */
+
+.apv-watch-not-found {
+  display: flex;
+  min-height: 70vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #ffffff;
+  color: #111111;
+}
+
+.apv-watch-not-found button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #ff3434;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+  .apv-watch-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 18px;
+  }
+
+  .apv-recommend-card {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .apv-watch-title {
+    font-size: 21px;
+  }
+}
+
+/* =================================
+   SMALL TABLET
+================================= */
+
+@media (max-width: 850px) {
+  .apv-watch-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .apv-watch-recommendations {
+    margin-top: 15px;
+  }
+
+  .apv-recommend-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .apv-recommend-card {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .apv-recommend-thumbnail {
+    aspect-ratio: 16 / 9;
+  }
+
+  .apv-recommend-info {
+    padding: 2px 3px 5px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 550px) {
+  .apv-watch-page {
+    padding: 12px;
+  }
+
+  .apv-watch-header {
+    margin-bottom: 17px;
+  }
+
+  .apv-watch-logo {
+    font-size: 19px;
+  }
+
+  .apv-watch-back {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .apv-watch-player {
+    border-radius: 9px;
+  }
+
+  .apv-watch-title {
+    font-size: 18px;
+  }
+
+  .apv-watch-meta {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .apv-watch-channel {
+    gap: 10px;
+  }
+
+  .apv-watch-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .apv-watch-subscribe {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .apv-watch-description {
+    padding: 14px;
+  }
+
+  .apv-watch-recommendations {
+    margin-top: 10px;
+  }
+
+  .apv-recommend-title {
+    font-size: 17px;
+  }
+
+  .apv-recommend-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .apv-recommend-card {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 11px;
+    padding: 6px;
+  }
+
+  .apv-recommend-info h3 {
+    font-size: 12px;
+  }
+}

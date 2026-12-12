@@ -1,0 +1,260 @@
+/* src/components/Navigation/Sidebar.css */
+
+/* ===== Backdrop ===== */
+.apv-side-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 950;
+}
+.apv-side-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Sidebar shell ===== */
+.apv-side {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 272px;
+  max-width: 86vw;
+  z-index: 1000;
+  color: #fff;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+  border-radius: 0 24px 24px 0;
+  overflow: hidden;
+}
+.apv-side.is-open { transform: translateX(0); }
+
+/* On desktop, sidebar can be "pinned" open and shift the nav.
+   We simply keep the slide behavior — the App toggles it.
+   If you want it always visible on desktop, uncomment:
+@media (min-width: 1024px) {
+  .apv-side { transform: translateX(0); }
+  .apv-side-backdrop { display: none; }
+}
+*/
+
+/* ===== METAL SURFACE ===== */
+.apv-side__metal {
+  position: absolute;
+  inset: 0;
+  background:
+    /* top sheen */
+    linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 20%),
+    /* fine vertical brushed lines */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    /* subtle horizontal grain */
+    repeating-linear-gradient(
+      180deg,
+      rgba(0,0,0,0.15) 0px,
+      rgba(0,0,0,0.15) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    /* base metallic gradient */
+    linear-gradient(180deg, #15151a 0%, #0b0b0f 45%, #050507 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset -1px 0 0 rgba(0,0,0,0.9),
+    inset 1px 0 0 rgba(255,255,255,0.05);
+}
+
+/* ===== GLASS LAYER ===== */
+.apv-side__glass {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    24px 0 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* Top specular highlight */
+.apv-side__glass::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+}
+
+/* ===== INNER ===== */
+.apv-side__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  gap: 14px;
+}
+
+/* Brand */
+.apv-side__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+}
+.apv-side__brand-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #a30000);
+  box-shadow: 0 0 14px rgba(255,40,40,0.8);
+}
+.apv-side__brand-text {
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+.apv-side__close {
+  margin-left: auto;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.apv-side__close:hover { background: rgba(255,255,255,0.14); transform: scale(1.05); }
+
+/* Nav */
+.apv-side__nav { display: flex; flex-direction: column; gap: 4px; }
+.apv-side__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    color 0.18s ease;
+}
+.apv-side__link:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateX(2px);
+  color: #fff;
+}
+.apv-side__link:focus-visible {
+  outline: 2px solid #ff3b3b;
+  outline-offset: 2px;
+}
+.apv-side__link-icon {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #ffdada;
+  flex-shrink: 0;
+}
+.apv-side__link-label { flex: 1; }
+
+/* Active state */
+.apv-side__link.is-active {
+  background: linear-gradient(135deg, rgba(255,59,59,0.16), rgba(255,0,80,0.06));
+  border-color: rgba(255,59,59,0.3);
+  color: #fff;
+}
+.apv-side__link.is-active .apv-side__link-icon {
+  background: linear-gradient(135deg, #ff3b3b, #a30000);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255,40,40,0.5);
+}
+.apv-side__active-pill {
+  position: absolute;
+  right: 10px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 10px #ff3b3b;
+}
+
+/* Danger */
+.apv-side__link.is-danger .apv-side__link-icon { color: #ff7676; }
+.apv-side__link.is-danger:hover {
+  background: rgba(255, 40, 40, 0.1);
+  border-color: rgba(255, 40, 40, 0.3);
+}
+
+/* Divider */
+.apv-side__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+  margin: 6px 4px;
+}
+
+/* Footer */
+.apv-side__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.apv-side__footer-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #ff3b3b, #7a0000);
+  display: grid; place-items: center;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.apv-side__footer-name { font-size: 13px; font-weight: 700; }
+.apv-side__footer-hint { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+/* ===== Tablet ===== */
+@media (max-width: 1024px) {
+  .apv-side { width: 260px; }
+}
+
+/* ===== Mobile — full glass sheet ===== */
+@media (max-width: 640px) {
+  .apv-side {
+    width: 86vw;
+    max-width: 320px;
+    border-radius: 0 20px 20px 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .apv-side, .apv-side-backdrop, .apv-side__link, .apv-side__close {
+    transition: none !important;
+  }
+}
+
+/* Fallback */
+@supports not (backdrop-filter: blur(10px)) {
+  .apv-side__glass { background: rgba(10, 10, 14, 0.92); }
+  .apv-side-backdrop { background: rgba(0, 0, 0, 0.8); }
+}

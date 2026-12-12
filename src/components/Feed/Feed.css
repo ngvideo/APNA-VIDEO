@@ -1,0 +1,466 @@
+
+/* =====================================
+   APNA VIDEO - FEED SECTION
+===================================== */
+
+.apv-feed {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 25px;
+  background: #fafafa;
+  color: #171717;
+}
+
+/* =====================================
+   FEED HEADER
+===================================== */
+
+.apv-feed__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.apv-feed__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.apv-feed__subtitle {
+  margin: 7px 0 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.apv-feed__count {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #fff0f0;
+  color: #ff3030;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =====================================
+   VIDEO GRID
+===================================== */
+
+.apv-feed__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 22px;
+}
+
+/* =====================================
+   VIDEO CARD
+===================================== */
+
+.apv-video-card {
+  min-width: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+  transition: transform 0.25s ease;
+}
+
+.apv-video-card:hover {
+  transform: translateY(-4px);
+}
+
+.apv-video-card:focus-visible {
+  outline: 2px solid #ff3030;
+  outline-offset: 5px;
+}
+
+/* =====================================
+   THUMBNAIL
+===================================== */
+
+.apv-video-card__thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+
+  background: #e5e5e5;
+  border-radius: 12px;
+}
+
+.apv-video-card__thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+
+  transition: transform 0.35s ease;
+}
+
+.apv-video-card:hover
+.apv-video-card__thumbnail img {
+  transform: scale(1.06);
+}
+
+/* =====================================
+   PLAY BUTTON
+===================================== */
+
+.apv-video-card__play {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.12);
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+.apv-video-card:hover .apv-video-card__play {
+  opacity: 1;
+}
+
+.apv-video-card__play span {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  padding-left: 4px;
+
+  color: #fff;
+  background: #ff3030;
+  border-radius: 50%;
+
+  font-size: 19px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================
+   VIDEO DURATION
+===================================== */
+
+.apv-video-card__duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+
+  padding: 4px 7px;
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =====================================
+   VIDEO CONTENT
+===================================== */
+
+.apv-video-card__content {
+  padding: 13px 2px 0;
+}
+
+/* CHANNEL */
+
+.apv-video-card__channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 9px;
+
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.apv-channel-avatar {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  color: #fff;
+  background: #222;
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* VIDEO TITLE */
+
+.apv-video-card__title {
+  margin: 0 0 10px;
+
+  color: #222;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* VIEWS AND DATE */
+
+.apv-video-card__details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  color: #888;
+  font-size: 11px;
+}
+
+.apv-details-dot {
+  color: #bbb;
+}
+
+/* UPLOAD TIME */
+
+.apv-video-card__time {
+  margin-top: 9px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #999;
+  font-size: 11px;
+}
+
+.apv-video-card__time span {
+  color: #ff3030;
+  font-size: 15px;
+}
+
+/* =====================================
+   VIDEO PLAYER MODAL
+===================================== */
+
+.apv-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.apv-video-modal__content {
+  position: relative;
+
+  width: 100%;
+  max-width: 950px;
+
+  background: #151515;
+  border-radius: 14px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* VIDEO PLAYER */
+
+.apv-video-player {
+  width: 100%;
+  max-height: 75vh;
+
+  display: block;
+  background: #000;
+  object-fit: contain;
+}
+
+/* CLOSE BUTTON */
+
+.apv-video-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.apv-video-modal__close:hover {
+  background: #ff3030;
+  border-color: #ff3030;
+}
+
+/* MODAL INFORMATION */
+
+.apv-video-modal__info {
+  padding: 17px 20px;
+  color: #fff;
+}
+
+.apv-video-modal__info h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.apv-video-modal__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: #aaa;
+  font-size: 12px;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+  .apv-feed__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 18px;
+  }
+
+  .apv-feed {
+    padding: 25px 20px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .apv-feed {
+    padding: 20px 13px;
+  }
+
+  .apv-feed__header {
+    margin-bottom: 19px;
+  }
+
+  .apv-feed__title {
+    font-size: 20px;
+  }
+
+  .apv-feed__subtitle {
+    font-size: 11px;
+  }
+
+  .apv-feed__count {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .apv-feed__grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .apv-video-card__thumbnail {
+    border-radius: 10px;
+  }
+
+  .apv-video-card__play {
+    opacity: 1;
+    background: transparent;
+  }
+
+  .apv-video-card__play span {
+    width: 43px;
+    height: 43px;
+    font-size: 16px;
+  }
+
+  .apv-video-card__content {
+    padding-top: 10px;
+  }
+
+  .apv-video-card__title {
+    font-size: 14px;
+  }
+
+  .apv-video-modal {
+    padding: 10px;
+  }
+
+  .apv-video-modal__content {
+    border-radius: 10px;
+  }
+
+  .apv-video-modal__info {
+    padding: 13px;
+  }
+
+  .apv-video-modal__info h2 {
+    font-size: 14px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .apv-feed {
+    padding: 16px 10px;
+  }
+
+  .apv-feed__title {
+    font-size: 18px;
+  }
+
+  .apv-video-card__details,
+  .apv-video-card__time {
+    font-size: 10px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apv-video-card,
+  .apv-video-card *,
+  .apv-video-modal * {
+    transition: none !important;
+  }
+}
